@@ -31,6 +31,7 @@ function AuthProvider({ children }) {
 
   const logout = () => {
     logoutUser();
+
     setToken(null);
     setUser(null);
   };
