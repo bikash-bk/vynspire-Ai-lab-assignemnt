@@ -1,0 +1,27 @@
+.edit-post {
+    width: 60%;
+    margin: 40px auto;
+}
+
+.edit-post h1 {
+    margin-bottom: 20px;
+}
+
+.edit-post form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.edit-post input,
+.edit-post textarea {
+    padding: 12px;
+    font-size: 16px;
+}
+
+.edit-post button {
+    padding: 12px;
+    background: #24292f;
+    color: white;
+    font-size: 16px;
+}

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   getPosts,
   createPost,
-  updatePost,
   deletePost,
 } from "../services/postService";
 
@@ -15,20 +14,16 @@ function usePosts() {
   }, []);
 
   const loadPosts = async () => {
-    const storedPosts = localStorage.getItem("posts");
-
-    if (storedPosts) {
-      setPosts(JSON.parse(storedPosts));
-      setLoading(false);
-      return;
-    }
-
     try {
-      const data = await getPosts();
+      const storedPosts = localStorage.getItem("posts");
 
-      setPosts(data);
-
-      localStorage.setItem("posts", JSON.stringify(data));
+      if (storedPosts) {
+        setPosts(JSON.parse(storedPosts));
+      } else {
+        const data = await getPosts();
+        setPosts(data);
+        localStorage.setItem("posts", JSON.stringify(data));
+      }
     } catch (error) {
       console.log(error);
     } finally {
@@ -39,40 +34,33 @@ function usePosts() {
   const addNewPost = async (post) => {
     const newPost = await createPost(post);
 
-    const updatedPosts = [newPost, ...posts];
+    const storedPosts = JSON.parse(localStorage.getItem("posts")) || [];
 
-    setPosts(updatedPosts);
-
-    localStorage.setItem("posts", JSON.stringify(updatedPosts));
-  };
-
-  const editExistingPost = async (id, post) => {
-    const updatedPost = await updatePost(id, post);
-
-    const updatedPosts = posts.map((item) =>
-      item.id === id ? updatedPost : item
-    );
-
-    setPosts(updatedPosts);
+    const updatedPosts = [newPost, ...storedPosts];
 
     localStorage.setItem("posts", JSON.stringify(updatedPosts));
+
+    setPosts(updatedPosts);
   };
 
   const removePost = async (id) => {
     await deletePost(id);
 
-    const updatedPosts = posts.filter((item) => item.id !== id);
+    const storedPosts = JSON.parse(localStorage.getItem("posts")) || [];
 
-    setPosts(updatedPosts);
+    const updatedPosts = storedPosts.filter(
+      (item) => item.id !== id
+    );
 
     localStorage.setItem("posts", JSON.stringify(updatedPosts));
+
+    setPosts(updatedPosts);
   };
 
   return {
     posts,
     loading,
     addNewPost,
-    editExistingPost,
     removePost,
   };
 }

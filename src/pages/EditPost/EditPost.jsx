@@ -1,43 +1,66 @@
-import { useLocation } from "react-router-dom";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./EditPost.css";
 
 function EditPost() {
-  const { state } = useLocation();
+  const navigate = useNavigate();
 
-  const [title, setTitle] = useState(state?.title || "");
+  const [formData, setFormData] = useState({
+    title: "",
+    body: "",
+  });
 
-  const [body, setBody] = useState(state?.body || "");
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!title.trim() || !body.trim()) {
-      alert("All fields are required");
+    if (!formData.title.trim()) {
+      alert("Title is required");
       return;
     }
 
-    alert(
-      "Edit functionality will be connected in next optimization phase."
-    );
+    if (!formData.body.trim()) {
+      alert("Body is required");
+      return;
+    }
+
+    alert("Edit function is done later .");
+
+    navigate("/");
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Edit Blog</h2>
+    <div className="edit-post">
+      <h1>Edit Blog</h1>
 
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="title"
+          placeholder="Enter Title"
+          value={formData.title}
+          onChange={handleChange}
+        />
 
-      <textarea
-        rows="8"
-        value={body}
-        onChange={(e) => setBody(e.target.value)}
-      />
+        <textarea
+          name="body"
+          rows="8"
+          placeholder="Enter Blog Content"
+          value={formData.body}
+          onChange={handleChange}
+        />
 
-      <button>Update</button>
-    </form>
+        <button type="submit">
+          Update Post
+        </button>
+      </form>
+    </div>
   );
 }
 
