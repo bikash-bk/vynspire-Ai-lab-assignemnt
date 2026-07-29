@@ -1,0 +1,27 @@
+.create-post {
+    width: 60%;
+    margin: 40px auto;
+}
+
+.create-post h1 {
+    margin-bottom: 20px;
+}
+
+.create-post form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.create-post input,
+.create-post textarea {
+    padding: 12px;
+    font-size: 16px;
+}
+
+.create-post button {
+    padding: 12px;
+    background: #24292f;
+    color: white;
+    font-size: 16px;
+}

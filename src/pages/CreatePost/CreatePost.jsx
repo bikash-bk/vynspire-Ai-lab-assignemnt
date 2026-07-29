@@ -1,42 +1,73 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import usePosts from "../../hooks/usePosts";
+import "./CreatePost.css";
 
 function CreatePost() {
-  const [title, setTitle] = useState("");
+  const navigate = useNavigate();
 
-  const [body, setBody] = useState("");
+  const { addNewPost } = usePosts();
 
-  const handleSubmit = (e) => {
+  const [formData, setFormData] = useState({
+    title: "",
+    body: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!title.trim() || !body.trim()) {
-      alert("All fields are required");
+    if (formData.title.trim() === "") {
+      alert("Title is required");
       return;
     }
 
-    alert(
-      "Create functionality will be connected in next optimization phase."
-    );
+    if (formData.body.trim() === "") {
+      alert("Body is required");
+      return;
+    }
+
+    await addNewPost(formData);
+
+    alert("Post Created Successfully");
+
+    navigate("/");
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Create Blog</h2>
+    <div className="create-post">
+      <h1>Create Blog</h1>
 
-      <input
-        placeholder="Title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
+      <form onSubmit={handleSubmit}>
 
-      <textarea
-        rows="8"
-        placeholder="Content"
-        value={body}
-        onChange={(e) => setBody(e.target.value)}
-      />
+        <input
+          type="text"
+          name="title"
+          placeholder="Enter Title"
+          value={formData.title}
+          onChange={handleChange}
+        />
 
-      <button>Create</button>
-    </form>
+        <textarea
+          name="body"
+          rows="8"
+          placeholder="Enter Blog Content"
+          value={formData.body}
+          onChange={handleChange}
+        />
+
+        <button type="submit">
+          Create Post
+        </button>
+
+      </form>
+    </div>
   );
 }
 

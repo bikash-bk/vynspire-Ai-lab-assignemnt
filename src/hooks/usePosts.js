@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import {
   getPosts,
   createPost,
@@ -12,13 +11,24 @@ function usePosts() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPosts();
+    loadPosts();
   }, []);
 
-  const fetchPosts = async () => {
+  const loadPosts = async () => {
+    const storedPosts = localStorage.getItem("posts");
+
+    if (storedPosts) {
+      setPosts(JSON.parse(storedPosts));
+      setLoading(false);
+      return;
+    }
+
     try {
       const data = await getPosts();
+
       setPosts(data);
+
+      localStorage.setItem("posts", JSON.stringify(data));
     } catch (error) {
       console.log(error);
     } finally {
@@ -29,7 +39,11 @@ function usePosts() {
   const addNewPost = async (post) => {
     const newPost = await createPost(post);
 
-    setPosts([newPost, ...posts]);
+    const updatedPosts = [newPost, ...posts];
+
+    setPosts(updatedPosts);
+
+    localStorage.setItem("posts", JSON.stringify(updatedPosts));
   };
 
   const editExistingPost = async (id, post) => {
@@ -40,6 +54,8 @@ function usePosts() {
     );
 
     setPosts(updatedPosts);
+
+    localStorage.setItem("posts", JSON.stringify(updatedPosts));
   };
 
   const removePost = async (id) => {
@@ -48,6 +64,8 @@ function usePosts() {
     const updatedPosts = posts.filter((item) => item.id !== id);
 
     setPosts(updatedPosts);
+
+    localStorage.setItem("posts", JSON.stringify(updatedPosts));
   };
 
   return {
