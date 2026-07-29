@@ -1,0 +1,14 @@
+.dashboard {
+  width: 90%;
+  margin: 30px auto;
+}
+
+.dashboard h1 {
+  margin-bottom: 30px;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
