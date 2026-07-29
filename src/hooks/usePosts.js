@@ -7,10 +7,9 @@ import {
   deletePost,
 } from "../services/postService";
 
-const usePosts = () => {
+function usePosts() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     fetchPosts();
@@ -18,46 +17,46 @@ const usePosts = () => {
 
   const fetchPosts = async () => {
     try {
-      setLoading(true);
-
       const data = await getPosts();
-
       setPosts(data);
-    } catch {
-      setError("Failed to fetch posts.");
+    } catch (error) {
+      console.log(error);
     } finally {
       setLoading(false);
     }
   };
 
-  const addPost = async (post) => {
+  const addNewPost = async (post) => {
     const newPost = await createPost(post);
 
-    setPosts((prev) => [newPost, ...prev]);
+    setPosts([newPost, ...posts]);
   };
 
-  const editPost = async (id, post) => {
-    const updated = await updatePost(id, post);
+  const editExistingPost = async (id, post) => {
+    const updatedPost = await updatePost(id, post);
 
-    setPosts((prev) =>
-      prev.map((item) => (item.id === id ? updated : item))
+    const updatedPosts = posts.map((item) =>
+      item.id === id ? updatedPost : item
     );
+
+    setPosts(updatedPosts);
   };
 
   const removePost = async (id) => {
     await deletePost(id);
 
-    setPosts((prev) => prev.filter((item) => item.id !== id));
+    const updatedPosts = posts.filter((item) => item.id !== id);
+
+    setPosts(updatedPosts);
   };
 
   return {
     posts,
     loading,
-    error,
-    addPost,
-    editPost,
+    addNewPost,
+    editExistingPost,
     removePost,
   };
-};
+}
 
 export default usePosts;
