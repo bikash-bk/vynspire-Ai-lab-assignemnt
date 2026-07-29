@@ -1,3 +1,25 @@
+.post-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.08);
+  transition: .3s;
+}
+
+.post-card:hover {
+  transform: translateY(-5px);
+}
+
+.post-card h3 {
+  margin-bottom: 12px;
+  color: #24292f;
+}
+
+.post-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
 .post-actions {
   display: flex;
   gap: 10px;
@@ -6,10 +28,16 @@
 
 .post-actions a,
 .post-actions button {
-  padding: 8px 16px;
-  border-radius: 5px;
+  padding: 10px 18px;
+  border-radius: 6px;
   background: #24292f;
   color: white;
+  transition: .3s;
+}
+
+.post-actions a:hover,
+.post-actions button:hover {
+  background: #3b4047;
 }
 
 .post-actions button {

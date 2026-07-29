@@ -1,21 +1,50 @@
 .navbar {
+  background: #24292f;
+  color: white;
+  padding: 18px 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #24292f;
-  color: white;
-  padding: 15px 40px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.navbar h2 {
+  font-size: 28px;
 }
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-links button {
   color: white;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  transition: 0.3s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links button:hover {
   color: #61dafb;
+}
+
+.nav-links span {
+  font-weight: bold;
+}
+
+@media (max-width:768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }

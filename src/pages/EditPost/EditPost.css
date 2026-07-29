@@ -1,27 +1,50 @@
 .edit-post {
-    width: 60%;
-    margin: 40px auto;
+  width: 60%;
+  margin: 50px auto;
+  background: white;
+  padding: 35px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.08);
 }
 
 .edit-post h1 {
-    margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .edit-post form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .edit-post input,
 .edit-post textarea {
-    padding: 12px;
-    font-size: 16px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.edit-post textarea {
+  resize: vertical;
 }
 
 .edit-post button {
-    padding: 12px;
-    background: #24292f;
-    color: white;
-    font-size: 16px;
+  background: #24292f;
+  color: white;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.edit-post button:hover {
+  background: #3b4047;
+}
+
+@media (max-width:768px) {
+  .edit-post {
+    width: 95%;
+    padding: 20px;
+  }
 }
