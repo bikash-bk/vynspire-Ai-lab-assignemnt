@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
+import './Login.css'
 
 function Login() {
   const navigate = useNavigate();
@@ -25,7 +26,10 @@ function Login() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Login</h2>
+
+      <div className="login-container">
+
+<h2 className="headline">Login form </h2>
 
       <input
         type="email"
@@ -39,7 +43,9 @@ function Login() {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <button>Login</button>
+      <button className="login-button">Login</button>
+      </div>
+      
     </form>
   );
 }

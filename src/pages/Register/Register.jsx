@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { registerUser } from "../../services/authService";
+import './Register.css'
 
 function Register() {
   const navigate = useNavigate();
@@ -30,7 +31,8 @@ function Register() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Register</h2>
+      <div className="register-container">
+<h2 className="headline">Register</h2>
 
       <input
         type="text"
@@ -54,6 +56,8 @@ function Register() {
       />
 
       <button>Register</button>
+      </div>
+      
     </form>
   );
 }

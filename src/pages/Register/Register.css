@@ -1,0 +1,33 @@
+
+.register-container{
+    height: 450px;
+    width: 500px;
+    background-color: rgb(151, 144, 144);
+    margin-left: 500px;
+    margin-top: 70px;
+    border-radius: 15px;
+}
+
+.headline{
+    margin-top: 50px;   
+    padding-top: 20px;
+    font-size: 50px;
+    margin-left: 25%;
+}
+
+.register-container input{
+    padding: 20px;
+    margin-top: 30px;
+    width: 400px;
+    margin-left: 50px;
+    border-radius: 20px;
+}
+
+.login-button{
+    padding: 20px;
+    margin-top: 30px;
+    margin-left: 155px;
+    width: 150px;
+    border-radius: 20px;
+    background-color: aqua;
+}

@@ -18,23 +18,17 @@ function Navbar() {
       <div className="nav-links">
         {isAuthenticated && <Link to="/">Dashboard</Link>}
 
-        {isAuthenticated && (
-          <Link to="/create-post">Create Post</Link>
-        )}
+        {isAuthenticated && <Link to="/create-post">Create Post</Link>}
 
         {!isAuthenticated && <Link to="/login">Login</Link>}
 
-        {!isAuthenticated && (
-          <Link to="/register">Register</Link>
-        )}
+        {!isAuthenticated && <Link to="/register">Register</Link>}
 
         {isAuthenticated && (
           <>
             <span>Welcome, {user?.name}</span>
 
-            <button onClick={handleLogout}>
-              Logout
-            </button>
+            <button onClick={handleLogout}>Logout</button>
           </>
         )}
       </div>

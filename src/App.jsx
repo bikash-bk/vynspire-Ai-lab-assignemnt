@@ -17,11 +17,12 @@ function App() {
       <Navbar />
 
       <Routes>
-        {/* Public Routes */}
+        
         <Route path="/login" element={<Login />} />
+        
         <Route path="/register" element={<Register />} />
 
-        {/* Private Routes */}
+        
         <Route
           path="/"
           element={
@@ -49,7 +50,7 @@ function App() {
           }
         />
 
-        {/* 404 */}
+        
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
