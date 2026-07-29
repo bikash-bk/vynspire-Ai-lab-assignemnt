@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { getPosts } from "../services/postService";
+
+import {
+  getPosts,
+  createPost,
+  updatePost,
+  deletePost,
+} from "../services/postService";
 
 const usePosts = () => {
   const [posts, setPosts] = useState([]);
@@ -17,19 +23,40 @@ const usePosts = () => {
       const data = await getPosts();
 
       setPosts(data);
-    } catch (err) {
+    } catch {
       setError("Failed to fetch posts.");
     } finally {
       setLoading(false);
     }
   };
 
+  const addPost = async (post) => {
+    const newPost = await createPost(post);
+
+    setPosts((prev) => [newPost, ...prev]);
+  };
+
+  const editPost = async (id, post) => {
+    const updated = await updatePost(id, post);
+
+    setPosts((prev) =>
+      prev.map((item) => (item.id === id ? updated : item))
+    );
+  };
+
+  const removePost = async (id) => {
+    await deletePost(id);
+
+    setPosts((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return {
     posts,
     loading,
     error,
-    setPosts,
-    fetchPosts,
+    addPost,
+    editPost,
+    removePost,
   };
 };
 
